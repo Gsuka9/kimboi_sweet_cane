@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kimboi Sweet Cane — Freshest Sugarcane Juice in Tanga</title>
+    <meta name="description"
+        content="Kimboi Sweet Cane offers natural, hygienic, and affordable mobile sugarcane juice in Tanga, Tanzania. Find our cart near you today!">
+
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Kimboi Sweet Cane — Freshest Sugarcane Juice in Tanga">
+    <meta property="og:description" content="Natural, hygienic, and affordable mobile sugarcane juice in Tanga.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kimboisweetcane.com/">
+
+    <!-- JSON-LD LocalBusiness -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Kimboi Sweet Cane",
+      "image": "",
+      "description": "Mobile sugarcane juice cart providing natural, hygienic, and affordable juice in Tanga.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Tanga City",
+        "addressCountry": "TZ"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "-5.0693",
+        "longitude": "39.0987"
+      },
+      "telephone": "+255769506654",
+      "priceRange": "$"
+    }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Syne:wght@400;700;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#15803D',
+                        fresh: '#22C55E',
+                        amber: '#D97706',
+                        background: '#F0FDF4',
+                        darkText: '#14532D',
+                        muted: '#64748B',
+                        border: '#BBF7D0',
+                        darkGreen: '#0F6B2F'
+                    },
+                    fontFamily: {
+                        sans: ['"Bricolage Grotesque"', 'sans-serif'],
+                        heading: ['"Syne"', 'sans-serif']
+                    },
+                    screens: {
+                        'xs': '375px',
+                        'sm': '768px',
+                        'md': '1024px',
+                        'lg': '1440px'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Base & Resets */
+        body {
+            background-color: #F0FDF4;
+            color: #14532D;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Interactive Elements */
+        a,
+        button,
+        .interactive {
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Utility classes */
+        .bg-pattern {
+            background-color: #F0FDF4;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M54.627 0l.83.83-54.627 54.627-.83-.83L54.627 0zM29.627 0l.83.83-29.627 29.627-.83-.83L29.627 0zM59.627 25l.83.83-34.627 34.627-.83-.83L59.627 25z' fill='%2315803D' fill-opacity='0.04' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        .text-clamp-hero {
+            font-size: clamp(2.8rem, 8vw, 7rem);
+            line-height: 1.05;
+        }
+
+        /* Animations */
+        @keyframes floatImage {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .anim-float {
+            animation: floatImage 6s ease-in-out infinite;
+        }
+
+        .anim-word,
+        .hero-fade-up {
+            display: inline-block;
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .hero-ready .anim-word,
+        .hero-ready .hero-fade-up {
+            animation: fadeUpWord 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeUpWord {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .anim-word,
+            .reveal,
+            * {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+
+            html {
+                scroll-behavior: auto !important;
+            }
+        }
+
+        /* Preloader Custom Animations */
+        @keyframes traverseSlideRight {
+            0% {
+                transform: translateX(-100vw);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes dynamicBounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+            }
+
+            50% {
+                transform: translateY(-70px);
+                animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+            }
+        }
+
+        @keyframes bounceInRight {
+            0% {
+                transform: translateX(100vw);
+                opacity: 0;
+            }
+
+            60% {
+                transform: translateX(-25px);
+                opacity: 1;
+            }
+
+            80% {
+                transform: translateX(10px);
+            }
+
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .anim-slide-bounce-wrapper {
+            opacity: 0;
+            animation: traverseSlideRight 1.5s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+            animation-delay: 300ms;
+        }
+
+        .anim-bouncing-child {
+            /* 0.5s duration * 3 iterations = 1.5s total duration */
+            animation: dynamicBounce 0.5s 3 forwards;
+            animation-delay: 300ms;
+        }
+
+        .anim-bounce-in-right {
+            opacity: 0;
+            animation: bounceInRight 1s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+            animation-delay: 1500ms;
+        }
+
+        /* Custom Scrollbar */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Mobile Menubar transition */
+        #mobile-menu {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        #mobile-menu.open {
+            max-height: 300px;
+            opacity: 1;
+        }
+
+        /* Masonry grid for gallery */
+        .masonry-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Floating App Button constraints */
+        .whatsapp-float {
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-darkText font-sans selection:bg-fresh selection:text-white relative overflow-hidden"
+    id="main-body">
+
+    <!-- [ENTRANCE PRELOADER] -->
+    <div id="entrance-preloader"
+        class="fixed inset-0 z-[9999] bg-darkText flex flex-col items-center justify-center transition-opacity duration-1000 ease-in-out">
+        <!-- Background Entrance Video -->
+        <video id="entrance-video" autoplay muted playsinline
+            class="absolute inset-0 w-full h-full object-cover opacity-70">
+            <source src="entrance.mp4" type="video/mp4">
+        </video>
+        <!-- Overlay to ensure text pops -->
+        <div class="absolute inset-0 bg-darkText/60 z-0"></div>
+
+        <!-- Logo and Text -->
+        <div class="relative z-10 flex flex-col items-center justify-center overflow-visible">
+            <div class="anim-slide-bounce-wrapper">
+                <img src="logo.jpeg" alt="Kimboi Sweet Cane Logo"
+                    class="anim-bouncing-child h-48 md:h-64 w-auto max-w-[300px] object-contain rounded-3xl border-4 border-primary shadow-[0_0_50px_rgba(21,128,61,0.6)] mb-8 bg-white">
+            </div>
+            <h1
+                class="anim-bounce-in-right font-heading font-black text-4xl md:text-5xl text-white tracking-wider text-center drop-shadow-lg">
+                Kimboi Sweet Cane</h1>
+        </div>
+    </div>
+
+    <!-- [NAV] -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-border transition-all">
+        <div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex justify-between items-center h-20">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-3 hover:opacity-80 interactive group">
+                <img src="logo.jpeg" alt="Kimboi Sweet Cane Logo"
+                    class="h-16 md:h-20 w-auto max-w-[200px] object-contain rounded-lg shadow-sm transition-transform group-hover:scale-105 bg-white">
+                <span class="font-heading font-black text-2xl tracking-tighter text-primary">Kimboi Sweet Cane</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <nav class="hidden md:flex items-center gap-10">
+                <a href="#menu" class="font-medium text-lg text-darkText hover:text-primary interactive">Menu</a>
+                <a href="#location" class="font-medium text-lg text-darkText hover:text-primary interactive">Find Us</a>
+                <a href="#events" class="font-medium text-lg text-darkText hover:text-primary interactive">Events</a>
+                <a href="#contact" class="font-medium text-lg text-darkText hover:text-primary interactive">Contact</a>
+            </nav>
+
+            <!-- WA Button & Hamburger -->
+            <div class="flex items-center gap-4">
+                <a href="https://wa.me/255769506654"
+                    class="hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-fresh text-white hover:scale-105 hover:bg-primary interactive shadow-lg"
+                    aria-label="WhatsApp">
+                    <i data-lucide="message-circle" class="w-6 h-6"></i>
+                </a>
+
+                <button id="hamburger-btn" class="md:hidden text-darkText p-2 interactive" aria-label="Toggle Menu">
+                    <i data-lucide="menu" class="w-8 h-8"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="md:hidden bg-white/95 backdrop-blur-md border-b border-border px-6 flex flex-col gap-4 py-0">
+            <a href="#menu" class="text-xl font-medium text-darkText py-2 hover:text-primary">Menu</a>
+            <a href="#location" class="text-xl font-medium text-darkText py-2 hover:text-primary">Find Us</a>
+            <a href="#events" class="text-xl font-medium text-darkText py-2 hover:text-primary">Events</a>
+            <a href="#contact" class="text-xl font-medium text-darkText py-2 hover:text-primary">Contact</a>
+            <div class="pb-6 pt-2">
+                <a href="https://wa.me/255769506654"
+                    class="inline-flex items-center gap-2 px-6 py-3 bg-fresh text-white rounded-full font-medium hover:bg-primary interactive">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i> Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- [HERO #home] -->
+        <section id="home"
+            class="relative pt-32 pb-20 min-h-[100vh] flex flex-col justify-center items-center text-center px-6 overflow-hidden">
+
+            <!-- Video Background -->
+            <video autoplay loop muted playsinline class="absolute inset-0 w-full h-full object-cover z-0">
+                <!-- Replace 'hero-video.mp4' with your actual video file -->
+                <source src="hero-video.mp4" type="video/mp4">
+            </video>
+
+            <!-- Tinted overlay to ensure Exaggerated Minimalism contrast is maintained -->
+            <div class="absolute inset-0 bg-background/50 z-0 pointer-events-none"></div>
+            <!-- Subtly overlay the original SVG pattern -->
+            <div class="absolute inset-0 bg-pattern opacity-10 mix-blend-overlay z-0 pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto flex flex-col items-center justify-center z-10 w-full relative">
+                <div class="hero-fade-up inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full font-medium text-sm text-darkText/80 border border-border mb-8 shadow-sm"
+                    style="animation-delay: 100ms">
+                    <i data-lucide="star" class="w-4 h-4 text-amber fill-amber"></i> Loved by Tanga
+                </div>
+                <h1 class="font-heading font-black text-clamp-hero text-darkText mb-8 tracking-tighter drop-shadow-sm">
+                    <span class="anim-word text-primary" style="animation-delay: 200ms">Freshest</span>
+                    <span class="anim-word" style="animation-delay: 350ms">Juice</span>
+                    <span class="anim-word" style="animation-delay: 500ms">in Tanga.</span>
+                </h1>
+                <p class="hero-fade-up text-xl md:text-2xl text-darkText font-medium mb-12 max-w-2xl mx-auto leading-relaxed drop-shadow-sm"
+                    style="animation-delay: 700ms">
+                    Straight from the cane to your hands — find our cart near you today.
+                </p>
+                <div class="hero-fade-up flex flex-col sm:flex-row items-center gap-6" style="animation-delay: 900ms">
+                    <a href="https://wa.me/255769506654"
+                        class="flex items-center justify-center px-8 h-12 bg-amber text-white font-bold text-lg rounded-full shadow-lg hover:shadow-xl hover:scale-105 hover:bg-[#b56305] interactive w-full sm:w-auto">
+                        Order on WhatsApp
+                    </a>
+                    <a href="#location"
+                        class="font-bold text-lg text-primary hover:text-darkText interactive flex items-center gap-2 drop-shadow-sm">
+                        See today's location <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- [ABOUT #about] -->
+        <section id="about" class="py-24 px-6 lg:px-12 bg-white reveal">
+            <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-darkText mb-8">Our Story
+                    </h2>
+                    <p class="text-xl text-darkText leading-relaxed mb-6">
+                        <strong class="font-heading">Mission:</strong> Provide natural, hygienic, and affordable
+                        sugarcane juice with fast mobile service.
+                    </p>
+                    <p class="text-xl text-muted leading-relaxed">
+                        <strong class="text-darkText font-heading">Vision:</strong> Become the leading mobile sugarcane
+                        juice brand in Tanga, expanding to multiple carts within 12 months.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div
+                        class="bg-fresh text-white p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-lg aspect-[4/3]">
+                        <span class="font-heading font-bold text-xl lg:text-2xl">Est.</span>
+                        <span class="font-black text-3xl lg:text-4xl">2025</span>
+                    </div>
+                    <div
+                        class="bg-fresh text-white p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-lg aspect-[4/3]">
+                        <span class="font-heading font-bold text-3xl lg:text-4xl">120+</span>
+                        <span class="font-medium text-sm lg:text-base mt-2">Cups/Day</span>
+                    </div>
+                    <div
+                        class="bg-fresh text-white p-6 rounded-2xl flex flex-col items-center justify-center text-center shadow-lg aspect-[4/3]">
+                        <span class="font-black text-3xl lg:text-4xl">100%</span>
+                        <span class="font-medium text-sm lg:text-base mt-2">Natural</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [MENU #menu] -->
+        <section id="menu" class="py-24 px-6 lg:px-12 bg-background reveal">
+            <div class="max-w-[1440px] mx-auto">
+                <h2 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-darkText mb-16 text-center">What
+                    We Serve</h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Item 1 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="plain sugarcane juice.webp" alt="Plain Sugarcane Juice"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Plain Sugarcane Juice
+                                </h3>
+                                <p class="text-xl font-medium text-primary mb-6">1,000 TZS <span
+                                        class="text-sm text-muted font-normal">(Small)</span> / 2,000 TZS <span
+                                        class="text-sm text-muted font-normal">(Large)</span></p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Plain+Sugarcane+Juice"
+                                class="inline-flex w-full items-center justify-center h-12 bg-fresh text-white font-bold rounded-full hover:bg-primary interactive mt-auto">Order
+                                on WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Item 2 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="sugarcane + lemon juice.avif" alt="Sugarcane + Lemon"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Sugarcane + Lemon</h3>
+                                <p class="text-xl font-medium text-primary mb-6">2,000 TZS</p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Sugarcane+and+Lemon"
+                                class="inline-flex w-full items-center justify-center h-12 bg-fresh text-white font-bold rounded-full hover:bg-primary interactive mt-auto">Order
+                                on WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Item 3 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="sugarcane + ginger juice.webp" alt="Sugarcane + Ginger"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Sugarcane + Ginger</h3>
+                                <p class="text-xl font-medium text-primary mb-6">2,000 TZS</p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Sugarcane+and+Ginger"
+                                class="inline-flex w-full items-center justify-center h-12 bg-fresh text-white font-bold rounded-full hover:bg-primary interactive mt-auto">Order
+                                on WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Item 4 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="sugarcane + passion fruit.jpeg" alt="Sugarcane + Passion Fruit"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Sugarcane + Passion Fruit
+                                </h3>
+                                <p class="text-xl font-medium text-primary mb-6">2,500 TZS</p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Sugarcane+and+Passion+Fruit"
+                                class="inline-flex w-full items-center justify-center h-12 bg-fresh text-white font-bold rounded-full hover:bg-primary interactive mt-auto">Order
+                                on WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Item 5 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="gallery-1.jpeg" alt="Bottled Takeaway"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03] object-top"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Bottled Takeaway</h3>
+                                <p class="text-xl font-medium text-primary mb-6">2,500 TZS</p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Bottled+Takeaway"
+                                class="inline-flex w-full items-center justify-center h-12 bg-fresh text-white font-bold rounded-full hover:bg-primary interactive mt-auto">Order
+                                on WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Item 6 -->
+                    <div
+                        class="bg-white rounded-3xl overflow-hidden border border-border hover:-translate-y-2 hover:shadow-xl transition-all duration-300 flex flex-col interactive h-full group bg-primary/5">
+                        <div class="w-full h-56 md:h-64 overflow-hidden relative bg-background">
+                            <img src="event_dispenser.png" alt="Event Supply"
+                                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                loading="lazy">
+                        </div>
+                        <div class="p-8 flex-grow flex flex-col border-t border-border">
+                            <div class="flex-grow">
+                                <h3 class="font-heading font-bold text-2xl text-darkText mb-2">Event Supply (50+ cups)
+                                </h3>
+                                <p class="text-xl font-medium text-primary mb-6">Contact for pricing</p>
+                            </div>
+                            <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+order+Event+Supply"
+                                class="inline-flex w-full items-center justify-center h-12 bg-amber text-white font-bold rounded-full hover:bg-[#b56305] interactive mt-auto">Contact
+                                Us</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [LOCATION #location] -->
+        <section id="location" class="py-24 px-6 lg:px-12 bg-white reveal">
+            <div class="max-w-[1440px] mx-auto">
+                <h2 class="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-darkText mb-16">Find Us Today
+                </h2>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- Schedule Table -->
+                    <div class="overflow-hidden rounded-3xl border border-border bg-white shadow-sm">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-background text-primary border-b border-border">
+                                    <th class="py-4 px-6 font-bold text-lg">Day</th>
+                                    <th class="py-4 px-6 font-bold text-lg hidden sm:table-cell">Time</th>
+                                    <th class="py-4 px-6 font-bold text-lg">Location</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-body" class="text-lg">
+                                <!-- Populated via JS for styling current day -->
+                                <tr data-day="1" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Mon</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">7:00–10:30</td>
+                                    <td class="py-4 px-6 relative">Tanga City Bus Terminal <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">7:00–10:30</span></td>
+                                </tr>
+                                <tr data-day="1" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Mon</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">10:30–14:00</td>
+                                    <td class="py-4 px-6 relative">Central Market (Soko Kuu) <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">10:30–14:00</span></td>
+                                </tr>
+                                <tr data-day="2" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Tue</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">7:00–10:30</td>
+                                    <td class="py-4 px-6 relative">Central Market <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">7:00–10:30</span></td>
+                                </tr>
+                                <tr data-day="2" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Tue</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">14:00–17:30</td>
+                                    <td class="py-4 px-6 relative">CBD Intersections <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">14:00–17:30</span></td>
+                                </tr>
+                                <tr data-day="3" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Wed</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">7:00–10:30</td>
+                                    <td class="py-4 px-6 relative">Bus Terminal <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">7:00–10:30</span></td>
+                                </tr>
+                                <tr data-day="3" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Wed</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">14:00–17:30</td>
+                                    <td class="py-4 px-6 relative">School / College Zone <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">14:00–17:30</span></td>
+                                </tr>
+                                <tr data-day="4" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Thu</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">8:00–12:00</td>
+                                    <td class="py-4 px-6 relative">Central Market <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">8:00–12:00</span></td>
+                                </tr>
+                                <tr data-day="4" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Thu</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">14:00–18:00</td>
+                                    <td class="py-4 px-6 relative">Waterfront / Fish Market <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">14:00–18:00</span></td>
+                                </tr>
+                                <tr data-day="5" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Fri</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">7:00–10:30</td>
+                                    <td class="py-4 px-6 relative">Bus Terminal <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">7:00–10:30</span></td>
+                                </tr>
+                                <tr data-day="5" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Fri</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">14:00–18:00</td>
+                                    <td class="py-4 px-6 relative">CBD Streets <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">14:00–18:00</span></td>
+                                </tr>
+                                <tr data-day="6" class="border-b border-border transition-colors">
+                                    <td class="py-4 px-6 font-medium">Sat</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">10:00–18:00</td>
+                                    <td class="py-4 px-6 relative">Mwambani Beach / Central Market <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">10:00–18:00</span></td>
+                                </tr>
+                                <tr data-day="0" class="transition-colors">
+                                    <td class="py-4 px-6 font-medium">Sun</td>
+                                    <td class="py-4 px-6 hidden sm:table-cell">10:00–17:00</td>
+                                    <td class="py-4 px-6 relative">Weekend Local Spots / Events <span
+                                            class="sm:hidden block text-sm opacity-80 mt-1">10:00–17:00</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="h-full min-h-[400px] flex flex-col gap-6">
+                        <div class="rounded-3xl overflow-hidden border border-border flex-grow bg-background">
+                            <iframe title="Kimboi Sweet Cane Location in Tanga"
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127508.82869818815!2d39.01166318903566!3d-5.0693000999999915!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1842be879fc9fc5b%3A0x9bbd84f4efb5ef60!2sTanga%2C%20Tanzania!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                                class="w-full h-full min-h-[400px] border-0" allowfullscreen="" loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <a href="https://maps.google.com/?q=-5.0693,39.0987" target="_blank" rel="noopener noreferrer"
+                            class="inline-flex w-full sm:w-auto items-center justify-center gap-2 h-14 px-8 bg-primary text-white font-bold text-lg rounded-full hover:bg-darkText interactive shadow-[0_4px_14px_0_rgba(21,128,61,0.39)]">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i> Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [EVENTS #events] -->
+        <section id="events" class="py-24 px-6 lg:px-12 bg-darkGreen text-white reveal">
+            <div class="max-w-4xl mx-auto text-center flex flex-col items-center">
+                <i data-lucide="glass-water" class="w-16 h-16 text-border mb-8"></i>
+                <h2 class="font-heading font-black text-5xl md:text-7xl lg:text-8xl tracking-tighter mb-8 leading-none">
+                    Juice for Your Event</h2>
+                <p class="text-xl md:text-2xl font-medium text-border mb-12 max-w-2xl leading-relaxed">
+                    Weddings, office meetings, parties, and community events — we bring the freshest juice to you.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 sm:gap-12 mb-16 text-lg font-bold">
+                    <div class="flex items-center gap-3 justify-center">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-fresh"></i> Minimum 50 cups
+                    </div>
+                    <div class="flex items-center gap-3 justify-center">
+                        <i data-lucide="truck" class="w-6 h-6 text-fresh"></i> Delivered fresh
+                    </div>
+                    <div class="flex items-center gap-3 justify-center">
+                        <i data-lucide="sparkles" class="w-6 h-6 text-fresh"></i> Custom flavour mix
+                    </div>
+                </div>
+                <a href="https://wa.me/255769506654?text=Hi!+I'd+like+to+book+juice+supply+for+an+event"
+                    class="inline-flex items-center justify-center h-16 px-10 bg-amber text-white font-bold text-xl rounded-full shadow-[0_8px_30px_rgb(217,119,6,0.5)] hover:bg-white hover:text-amber hover:scale-105 interactive w-full sm:w-auto">
+                    Book for an Event — WhatsApp Us
+                </a>
+            </div>
+        </section>
+
+
+        <!-- [LOYALTY #loyalty] -->
+        <section id="loyalty" class="py-24 px-6 lg:px-12 bg-amber text-white reveal">
+            <div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+                <div class="inline-block bg-white text-amber font-bold px-4 py-2 rounded-full mb-8 shadow-sm">Loyalty
+                    Programme</div>
+                <h2 class="font-heading font-black text-6xl md:text-8xl tracking-tight mb-16 leading-none">Buy 5, Get 1
+                    FREE</h2>
+
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-16 w-full">
+                    <div class="flex flex-col items-center gap-4">
+                        <div class="flex gap-2 p-6 bg-white/20 rounded-2xl backdrop-blur-sm">
+                            <i data-lucide="cup-soda" class="w-8 h-8 md:w-12 md:h-12 text-white"></i>
+                            <i data-lucide="cup-soda" class="w-8 h-8 md:w-12 md:h-12 text-white"></i>
+                            <i data-lucide="cup-soda" class="w-8 h-8 md:w-12 md:h-12 text-white"></i>
+                            <i data-lucide="cup-soda" class="w-8 h-8 md:w-12 md:h-12 text-white/50"></i>
+                            <i data-lucide="cup-soda" class="w-8 h-8 md:w-12 md:h-12 text-white/50"></i>
+                        </div>
+                        <span class="font-bold text-xl">5× Cups</span>
+                    </div>
+
+                    <i data-lucide="arrow-right" class="w-10 h-10 text-white/50 hidden md:block"></i>
+                    <i data-lucide="arrow-down" class="w-10 h-10 text-white/50 md:hidden"></i>
+
+                    <div class="flex flex-col items-center gap-4">
+                        <div
+                            class="p-6 bg-white/20 rounded-2xl backdrop-blur-sm h-[96px] md:h-[128px] w-[96px] md:w-[128px] flex items-center justify-center">
+                            <i data-lucide="star" class="w-12 h-12 text-white fill-white"></i>
+                        </div>
+                        <span class="font-bold text-xl">Earn a Star</span>
+                    </div>
+
+                    <i data-lucide="arrow-right" class="w-10 h-10 text-white/50 hidden md:block"></i>
+                    <i data-lucide="arrow-down" class="w-10 h-10 text-white/50 md:hidden"></i>
+
+                    <div class="flex flex-col items-center gap-4">
+                        <div
+                            class="p-6 bg-white text-amber rounded-2xl shadow-xl h-[96px] md:h-[128px] w-[96px] md:w-[128px] flex items-center justify-center relative">
+                            <i data-lucide="cup-soda" class="w-12 h-12 fill-amber"></i>
+                            <div
+                                class="absolute -top-3 -right-3 bg-primary text-white text-xs font-bold px-2 py-1 rounded-full">
+                                FREE</div>
+                        </div>
+                        <span class="font-bold text-xl">Free Cup!</span>
+                    </div>
+                </div>
+
+                <a href="https://wa.me/255769506654?text=Hi!+I+want+to+join+the+loyalty+programme"
+                    class="inline-flex items-center justify-center h-14 px-10 bg-white text-amber font-bold text-xl rounded-full shadow-xl hover:scale-105 interactive w-full sm:w-auto mb-6">
+                    Join on WhatsApp
+                </a>
+                <p class="text-white/80 font-medium">Show this screen at the cart to redeem.</p>
+            </div>
+        </section>
+
+        <!-- [REVIEWS #reviews] -->
+        <section id="reviews" class="py-24 bg-white overflow-hidden reveal">
+            <div class="max-w-[1440px] mx-auto px-6 lg:px-12 mb-12">
+                <h2 class="font-heading font-bold text-4xl md:text-5xl text-darkText">What Tanga is Saying</h2>
+            </div>
+
+            <div class="relative w-full group">
+                <!-- Carousel Container -->
+                <div id="review-carousel"
+                    class="flex overflow-x-auto snap-x snap-mandatory hide-scrollbar gap-6 px-6 lg:px-12 pb-12 cursor-grab active:cursor-grabbing">
+                    <!-- Cards -->
+                    <div
+                        class="snap-center sm:snap-start shrink-0 w-[85vw] sm:w-[400px] bg-white rounded-3xl p-8 border border-border shadow-md">
+                        <div class="flex gap-1 mb-6 text-amber">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                        </div>
+                        <p class="text-xl font-medium text-darkText mb-6 leading-relaxed">"The ginger combo is
+                            incredible. I come every morning before work."</p>
+                        <p class="font-bold text-primary">— James M., <span
+                                class="text-muted font-normal">Ngamiani</span></p>
+                    </div>
+
+                    <div
+                        class="snap-center sm:snap-start shrink-0 w-[85vw] sm:w-[400px] bg-white rounded-3xl p-8 border border-border shadow-md">
+                        <div class="flex gap-1 mb-6 text-amber">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                        </div>
+                        <p class="text-xl font-medium text-darkText mb-6 leading-relaxed">"Supplied juice for our office
+                            meeting. Professional and delicious!"</p>
+                        <p class="font-bold text-primary">— Fatuma A., <span class="text-muted font-normal">CBD</span>
+                        </p>
+                    </div>
+
+                    <div
+                        class="snap-center sm:snap-start shrink-0 w-[85vw] sm:w-[400px] bg-white rounded-3xl p-8 border border-border shadow-md">
+                        <div class="flex gap-1 mb-6 text-amber">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                        </div>
+                        <p class="text-xl font-medium text-darkText mb-6 leading-relaxed">"Best cold drink at the beach
+                            on a hot Saturday."</p>
+                        <p class="font-bold text-primary">— Ali K., <span class="text-muted font-normal">Mwambani</span>
+                        </p>
+                    </div>
+
+                    <div
+                        class="snap-center sm:snap-start shrink-0 w-[85vw] sm:w-[400px] bg-white rounded-3xl p-8 border border-border shadow-md">
+                        <div class="flex gap-1 mb-6 text-amber">
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-amber"></i>
+                        </div>
+                        <p class="text-xl font-medium text-darkText mb-6 leading-relaxed">"My kids love the passion
+                            fruit mix. Always clean and fresh."</p>
+                        <p class="font-bold text-primary">— Grace N., <span class="text-muted font-normal">Central
+                                Market</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- [CONTACT / FOOTER #contact] -->
+    <footer id="contact" class="bg-darkText text-white pt-20 pb-8 px-6 lg:px-12 border-t-4 border-fresh">
+        <div class="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+            <!-- Col 1 -->
+            <div>
+                <a href="#home" class="flex items-center gap-4 mb-6 hover:opacity-80 interactive group">
+                    <img src="logo.jpeg" alt="Kimboi Sweet Cane Logo"
+                        class="h-20 md:h-28 w-auto max-w-[250px] object-contain rounded-xl shadow-lg bg-white p-2 transition-transform group-hover:scale-105">
+                    <span class="font-heading font-black text-3xl md:text-5xl tracking-tighter text-white">Kimboi Sweet
+                        Cane</span>
+                </a>
+                <p class="text-white/80 font-medium text-lg mb-8">Natural. Hygienic. Affordable.</p>
+                <div class="bg-primary/20 p-6 rounded-2xl border border-white/10">
+                    <h3 class="font-bold mb-4 flex items-center gap-2"><i data-lucide="clock"
+                            class="w-5 h-5 text-fresh"></i> Operating Hours</h3>
+                    <p class="text-white/80 mb-2">Mon–Fri: <span class="text-white font-medium">7:00 AM – 6:00 PM</span>
+                    </p>
+                    <p class="text-white/80">Sat–Sun: <span class="text-white font-medium">10:00 AM – 5:00 PM</span></p>
+                </div>
+            </div>
+
+            <!-- Col 2 -->
+            <div class="md:pl-12 w-full">
+                <h3 class="font-heading font-bold text-2xl mb-6">Quick Links</h3>
+                <nav class="flex flex-col gap-4">
+                    <a href="#menu"
+                        class="text-white/80 hover:text-fresh interactive text-lg flex items-center gap-2"><i
+                            data-lucide="arrow-right" class="w-4 h-4"></i> Menu</a>
+                    <a href="#location"
+                        class="text-white/80 hover:text-fresh interactive text-lg flex items-center gap-2"><i
+                            data-lucide="arrow-right" class="w-4 h-4"></i> Find Us</a>
+                    <a href="#events"
+                        class="text-white/80 hover:text-fresh interactive text-lg flex items-center gap-2"><i
+                            data-lucide="arrow-right" class="w-4 h-4"></i> Events</a>
+                </nav>
+            </div>
+
+            <!-- Col 3 -->
+            <div>
+                <h3 class="font-heading font-bold text-2xl mb-6">Connect With Us</h3>
+                <div class="flex gap-4">
+                    <a href="https://wa.me/255769506654"
+                        class="w-11 h-11 bg-white/10 hover:bg-fresh rounded-full flex items-center justify-center interactive transition-colors text-white"
+                        aria-label="WhatsApp">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#"
+                        class="w-11 h-11 bg-white/10 hover:bg-fresh rounded-full flex items-center justify-center interactive transition-colors text-white"
+                        aria-label="Instagram">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#"
+                        class="w-11 h-11 bg-white/10 hover:bg-fresh rounded-full flex items-center justify-center interactive transition-colors text-white"
+                        aria-label="TikTok">
+                        <!-- Custom basic SVG or Lucide closest match since TikTok is not always in core Lucide CDN -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div
+            class="max-w-[1440px] mx-auto border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-white/60 text-sm">
+            <p>© 2025 Kimboi Sweet Cane · Tanga, Tanzania</p>
+            <p>Prices in TZS</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING ELEMENT -->
+    <a href="https://wa.me/255769506654"
+        class="md:hidden whatsapp-float fixed bottom-6 right-6 w-14 h-14 bg-fresh text-white rounded-full shadow-[0_8px_30px_rgb(34,197,94,0.4)] flex items-center justify-center hover:scale-110 interactive"
+        aria-label="Chat on WhatsApp">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Init Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        hamburgerBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            const isOpen = mobileMenu.classList.contains('open');
+            hamburgerBtn.innerHTML = isOpen ? '<i data-lucide="x" class="w-8 h-8"></i>' : '<i data-lucide="menu" class="w-8 h-8"></i>';
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                hamburgerBtn.innerHTML = '<i data-lucide="menu" class="w-8 h-8"></i>';
+                lucide.createIcons();
+            });
+        });
+
+        // Current Day Location Highlighter
+        const currentDay = new Date().getDay(); // 0(Sun) - 6(Sat)
+        const scheduleRows = document.querySelectorAll('#schedule-body tr');
+
+        scheduleRows.forEach(row => {
+            if (parseInt(row.getAttribute('data-day')) === currentDay) {
+                row.classList.add('bg-fresh', 'text-white');
+                // Ensure text inside sub-elements remains readable
+                const mutedText = row.querySelector('.opacity-80');
+                if (mutedText) mutedText.classList.replace('opacity-80', 'opacity-100');
+            }
+        });
+
+        // Scroll Animations using IntersectionObserver
+        const isReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (!isReducedMotion) {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                revealObserver.observe(el);
+            });
+        }
+
+        // Reviews Carousel Auto-Scroll & Hover Pause
+        const carousel = document.getElementById('review-carousel');
+        let scrollAmount = 0;
+        let carouselInterval;
+        let isHovered = false;
+
+        const startCarousel = () => {
+            if (isReducedMotion) return;
+            carouselInterval = setInterval(() => {
+                if (!isHovered) {
+                    const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+                    const cardWidth = carousel.children[0].offsetWidth + 24; // Width + gap
+
+                    if (carousel.scrollLeft >= maxScroll - 10) {
+                        carousel.scrollTo({ left: 0, behavior: 'smooth' });
+                    } else {
+                        carousel.scrollBy({ left: cardWidth, behavior: 'smooth' });
+                    }
+                }
+            }, 4000); // 4s interval
+        };
+
+        carousel.addEventListener('mouseenter', () => isHovered = true);
+        carousel.addEventListener('mouseleave', () => isHovered = false);
+        carousel.addEventListener('touchstart', () => isHovered = true, { passive: true });
+        carousel.addEventListener('touchend', () => {
+            setTimeout(() => isHovered = false, 1000); // Resume after 1s on mobile
+        }, { passive: true });
+
+        // Initialize Carousel
+        if (carousel && carousel.children.length > 1) {
+            startCarousel();
+        }
+
+        // Entrance Animation Logic
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('entrance-preloader');
+            const mainBody = document.getElementById('main-body');
+            const entranceVideo = document.getElementById('entrance-video');
+
+            const finishEntrance = () => {
+                preloader.style.opacity = '0';
+                preloader.style.pointerEvents = 'none';
+                mainBody.classList.remove('overflow-hidden');
+
+                setTimeout(() => {
+                    preloader.remove(); // Remove completely from DOM after fade
+                    document.getElementById('home').classList.add('hero-ready'); // Trigger hero entrance staggered animation
+                }, 1000); // Wait for the transition-opacity duration-1000
+            };
+
+            // Setup a fallback timer in case video throws error, loops endlessly or takes too long to load
+            let entranceTimer = setTimeout(finishEntrance, 4000);
+
+            if (entranceVideo) {
+                // If the user's video is shorter than 4 seconds, transition exactly when it gracefully finishes
+                entranceVideo.addEventListener('ended', () => {
+                    clearTimeout(entranceTimer);
+                    finishEntrance();
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
